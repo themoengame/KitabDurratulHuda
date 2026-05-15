@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درة الهدى - المجلد الأول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: linear-gradient(135deg, #fdf8ed 0%, #f5ebd2 100%);
+            --text-color: #2c2418;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --sidebar-bg: linear-gradient(180deg, #1e3a2f 0%, #0d2818 100%);
+            --sidebar-text: #f5e6c8;
+            --border-color: #d4a853;
+            --accent-color: #b8860b;
+            --accent-light: #d4a853;
+            --accent-gold: #ffd700;
+            --header-bg: linear-gradient(135deg, #0d2818 0%, #1a472a 50%, #0d2818 100%);
+            --header-text: #f5e6c8;
+            --hover-bg: rgba(184, 134, 11, 0.2);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.2);
+        }
+
+        body.dark {
+            --bg-color: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --text-color: #e8e8e8;
+            --card-bg: rgba(30, 30, 50, 0.95);
+            --sidebar-bg: linear-gradient(180deg, #0a0a15 0%, #050510 100%);
+            --sidebar-text: #e8d8b0;
+            --border-color: #d4a853;
+            --accent-color: #d4a853;
+            --accent-light: #ffd700;
+            --hover-bg: rgba(212, 168, 83, 0.2);
+            --glass-bg: rgba(30, 30, 50, 0.5);
+        }
+
+        body {
+            font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+
+        /* Header dengan efek glass */
+        .header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 i {
+            margin: 0 10px;
+            color: var(--accent-light);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        /* Control Bar */
+        .control-bar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 12px 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--accent-color);
+            border-top: 1px solid rgba(212, 168, 83, 0.3);
+            position: sticky;
+            top: 85px;
+            z-index: 99;
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            border: none;
+            color: #1a1a2e;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(184, 134, 11, 0.4);
+        }
+
+        .font-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 5px 15px;
+            border-radius: 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .font-control button {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            border: none;
+            color: #1a1a2e;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .font-control button:hover {
+            transform: scale(1.05);
+        }
+
+        .font-size-value {
+            font-size: 0.9rem;
+            min-width: 55px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .search-box {
+            background: var(--card-bg);
+            padding: 5px 18px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box i {
+            color: var(--accent-color);
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            padding: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: var(--text-color);
+            outline: none;
+            width: 180px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-color);
+            opacity: 0.6;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 145px);
+        }
+
+        /* Sidebar dengan efek mewah */
+        .sidebar {
+            width: 320px;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            position: sticky;
+            top: 140px;
+            height: calc(100vh - 140px);
+            overflow-y: auto;
+            padding: 20px;
+            border-left: 3px solid var(--accent-color);
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        .sidebar h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent-color);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            margin-bottom: 5px;
+        }
+
+        .toc-list a {
+            color: var(--sidebar-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            border-right: 3px solid transparent;
+        }
+
+        .toc-list a i {
+            width: 24px;
+            font-size: 0.9rem;
+            color: var(--accent-light);
+        }
+
+        .toc-list a:hover {
+            background: var(--hover-bg);
+            border-right-color: var(--accent-color);
+            transform: translateX(-5px);
+        }
+
+        /* Content */
+        .content {
+            flex: 1;
+            padding: 30px 35px;
+            overflow-y: auto;
+        }
+
+        /* Cover Buku - Desain Mewah */
+        .cover {
+            background: linear-gradient(135deg, #1a472a 0%, #0d2b1a 50%, #1a472a 100%);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 45px;
+            color: #f5e6c8;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 168, 83, 0.5);
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 215, 0, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .cover::after {
+            content: '﴿ ﴾';
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 2rem;
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .cover .ornament {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            letter-spacing: 15px;
+            color: var(--accent-light);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .cover h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            letter-spacing: 5px;
+        }
+
+        .cover h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        .cover p {
+            font-size: 1.2rem;
+            margin-top: 25px;
+            opacity: 0.9;
+        }
+
+        /* Section Styling - Elegan */
+        .section {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 1px solid rgba(212, 168, 83, 0.2);
+        }
+
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: rgba(212, 168, 83, 0.4);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            font-size: 1.6rem;
+        }
+
+        .arabic-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            text-align: right;
+            font-family: 'Amiri', 'Scheherazade New', serif;
+        }
+
+        .arabic-text p {
+            margin-bottom: 18px;
+        }
+
+        .arabic-text .basmalah {
+            font-size: 1.6rem;
+            margin: 20px 0;
+            text-align: center;
+            color: var(--accent-color);
+        }
+
+        .doa-title {
+            font-size: 1.4rem;
+            color: var(--accent-light);
+            margin: 25px 0 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .doa-title i {
+            font-size: 1.3rem;
+        }
+
+        /* Loading Animation */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            font-size: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 25px;
+        }
+
+        .loading i {
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Search Highlight */
+        mark {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #1a1a2e;
+            padding: 2px 8px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        /* Result Info */
+        .result-info {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            color: #1a1a2e;
+            padding: 12px 20px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+                height: auto;
+                max-height: 350px;
+                border-left: none;
+                border-bottom: 3px solid var(--accent-color);
+            }
+            .control-bar {
+                top: 70px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box input {
+                width: 100%;
+            }
+            .content {
+                padding: 20px;
+            }
+            .cover {
+                padding: 35px 20px;
+            }
+            .cover h1 {
+                font-size: 2rem;
+            }
+            .cover h2 {
+                font-size: 1.4rem;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .arabic-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .content {
+                padding: 40px 50px;
+            }
+        }
+
+        /* Floating decoration */
+        .floating-deco {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.3;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        body.dark .floating-deco {
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-deco">﴿</div>
+    
+    <div class="header">
+        <h1><i class="fas fa-star-of-life"></i> دُرَّةُ الْهُدَى <i class="fas fa-star-of-life"></i></h1>
+        <p>المجلد الأول - مجموعة الأذكار والأوراد والصلوات والأدعية المأثورة</p>
+    </div>
+
+    <div class="control-bar">
+        <button class="control-btn" id="themeToggle">
+            <i class="fas fa-moon"></i> الوضع المظلم / <i class="fas fa-sun"></i> الوضع الفاتح
+        </button>
+        <div class="font-control">
+            <button id="fontMinus"><i class="fas fa-minus"></i></button>
+            <span id="fontSizeValue" class="font-size-value">1.3rem</span>
+            <button id="fontPlus"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="بحث في المحتوى...">
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <h3><i class="fas fa-book-open"></i> فهرس المحتويات</h3>
+            <ul class="toc-list" id="tocList">
+                <li><i class="fas fa-spinner fa-pulse"></i> جاري التحميل...</li>
+            </ul>
+        </div>
+
+        <div class="content" id="content">
+            <div class="loading">
+                <i class="fas fa-spinner fa-pulse"></i> جاري تحميل الكتاب...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let bookData = null;
+        let currentFontSize = 1.3;
+        let searchTerm = '';
+
+        async function loadBookData() {
+            try {
+                const response = await fetch('data.json');
+                if (!response.ok) throw new Error('File data.json tidak ditemukan');
+                bookData = await response.json();
+                renderTOC();
+                renderBook();
+                updateFontSize();
+            } catch (error) {
+                document.getElementById('content').innerHTML = `
+                    <div class="loading" style="color: #dc3545;">
+                        <i class="fas fa-exclamation-triangle"></i><br><br>
+                        ❌ Gagal memuat data: ${error.message}<br><br>
+                        Pastikan file <strong style="color:var(--accent-color)">data.json</strong> berada di folder yang sama dengan file index.html
+                    </div>`;
+                console.error(error);
+            }
+        }
+
+        function renderTOC() {
+            const tocList = document.getElementById('tocList');
+            tocList.innerHTML = '';
+            bookData.sections.forEach((section, index) => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#section-${index}`;
+                a.innerHTML = `<i class="fas fa-${index % 2 === 0 ? 'book' : 'leaf'}"></i> ${section.page ? section.page + '. ' : ''}${section.title}`;
+                a.onclick = (e) => {
+                    e.preventDefault();
+                    const target = document.getElementById(`section-${index}`);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                };
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+        }
+
+        function filterContent() {
+            if (!bookData) return;
+            
+            const filteredSections = searchTerm === '' 
+                ? bookData.sections 
+                : bookData.sections.filter(section => 
+                    section.title.includes(searchTerm) || 
+                    (section.content && section.content.includes(searchTerm))
+                );
+            
+            const container = document.getElementById('content');
+            container.innerHTML = '';
+            
+            // Cover
+            const coverDiv = document.createElement('div');
+            coverDiv.className = 'cover';
+            coverDiv.innerHTML = `
+                <div class="ornament"><i class="fas fa-star"></i> <i class="fas fa-star-of-david"></i> <i class="fas fa-star"></i></div>
+                <h1>${bookData.namaKitab || 'دُرَّةُ الْهُدَى'}</h1>
+                <h2>${bookData.jilid || 'المجلد الأول'}</h2>
+                <div class="ornament">﴿ ✿ ﴾</div>
+                <p>${bookData.deskripsi || 'مجموعة الأذكار والأوراد والصلوات والأدعية المأثورة'}</p>
+                <p style="font-size: 1rem; margin-top: 25px; font-family: monospace;">
+                    <i class="fas fa-pray"></i> رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ <i class="fas fa-pray"></i>
+                </p>
+            `;
+            container.appendChild(coverDiv);
+            
+            if (searchTerm !== '') {
+                const resultInfo = document.createElement('div');
+                resultInfo.className = 'result-info';
+                resultInfo.innerHTML = `<i class="fas fa-search"></i> نتائج البحث عن: "${searchTerm}" - ditemukan ${filteredSections.length} bagian`;
+                container.appendChild(resultInfo);
+            }
+            
+            filteredSections.forEach((section, idx) => {
+                const originalIndex = bookData.sections.findIndex(s => s.id === section.id);
+                const sectionDiv = document.createElement('div');
+                sectionDiv.id = `section-${originalIndex !== -1 ? originalIndex : idx}`;
+                sectionDiv.className = 'section';
+                
+                let contentHtml = section.content;
+                if (searchTerm !== '') {
+                    const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+                    contentHtml = contentHtml.replace(regex, '<mark>$1</mark>');
+                }
+                
+                sectionDiv.innerHTML = `
+                    <h2 class="section-title">
+                        <i class="fas fa-${originalIndex % 3 === 0 ? 'quran' : (originalIndex % 3 === 1 ? 'pray' : 'peace')}"></i>
+                        ${section.page ? `(${section.page}) ` : ''}${section.title}
+                    </h2>
+                    <div class="arabic-text">${contentHtml}</div>
+                `;
+                container.appendChild(sectionDiv);
+            });
+            
+            document.querySelectorAll('.arabic-text').forEach(el => {
+                el.style.fontSize = `${currentFontSize}rem`;
+            });
+        }
+
+        function renderBook() {
+            filterContent();
+        }
+
+        function updateFontSize() {
+            document.querySelectorAll('.arabic-text').forEach(el => {
+                el.style.fontSize = `${currentFontSize}rem`;
+            });
+            document.getElementById('fontSizeValue').textContent = `${currentFontSize}rem`;
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') document.body.classList.add('dark');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadBookData();
+            initTheme();
+            
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            document.getElementById('fontPlus').addEventListener('click', () => {
+                if (currentFontSize < 2.2) {
+                    currentFontSize += 0.1;
+                    updateFontSize();
+                }
+            });
+            document.getElementById('fontMinus').addEventListener('click', () => {
+                if (currentFontSize > 0.9) {
+                    currentFontSize -= 0.1;
+                    updateFontSize();
+                }
+            });
+            
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                searchTerm = e.target.value.trim();
+                filterContent();
+            });
+        });
+    </script>
+</body>
+</html>
